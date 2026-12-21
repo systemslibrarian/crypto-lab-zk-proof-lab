@@ -1,0 +1,64 @@
+{
+  "checkedUtc": "2026-12-21T15:00:21.807096+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC8235",
+      "crossrefDoi": "10.17487/rfc8235",
+      "title": "Schnorr Non-interactive Zero-Knowledge Proof",
+      "crossrefTitle": [
+        "Schnorr Non-interactive Zero-Knowledge Proof"
+      ],
+      "authors": [],
+      "editors": [
+        "F. Hao"
+      ],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "venue": "RFC 8235",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8235",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8235",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "citation": "F. Hao (editor). Schnorr Non-interactive Zero-Knowledge Proof. RFC 8235, 2017.",
+      "catalogSearchNote": "No matching row returned by DOI and defining-title searches over both bounded halves of the catalog. Publisher metadata verified; catalog identity remains unresolved.",
+      "editionNote": "F. Hao is the sole editor in both the RFC header and Crossref; the visible citation retains the editor role."
+    },
+    {
+      "doi": "10.17487/RFC3526",
+      "crossrefDoi": "10.17487/rfc3526",
+      "title": "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)",
+      "authors": [
+        "T. Kivinen",
+        "M. Kojo"
+      ],
+      "year": 2003,
+      "publisher": "RFC Editor",
+      "venue": "RFC 3526",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc3526",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/rfc3526",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "citation": "T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003.",
+      "catalogIdentityStatus": "Unresolved after bounded exact-DOI and title lookups; no catalog identity assigned."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

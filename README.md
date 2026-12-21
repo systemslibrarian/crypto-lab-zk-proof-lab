@@ -114,3 +114,15 @@ as a discovered factor, rather than hiding it behind a generic transcript reject
 Retiring a result also disables its copy controls. The deploy gate replays all fifteen
 source mutations — six for Exhibit 07 and nine for Exhibit 08 — with structured reports;
 crashes, missing tests, and setup failures cannot count as kills.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Schnorr proof construction.** F. Hao (editor). Schnorr Non-interactive Zero-Knowledge Proof. RFC 8235, 2017. [doi:10.17487/RFC8235](https://doi.org/10.17487/RFC8235). The published Schnorr non-interactive proof specification; an Informational RFC.
+- **Finite-field group parameters.** T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003. [doi:10.17487/RFC3526](https://doi.org/10.17487/RFC3526). The MODP group-parameter reference for the separate finite-field proof components.
+- **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

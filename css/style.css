@@ -250,3 +250,20 @@ button:active{transform:translateY(1px)}
    aria-hidden content from the NAME, so hiding the glyph would not satisfy it.
    CSS generated content is not DOM text, so "End tour" is the whole name. */
 .tour-close::before{content:"\2715"}
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: var(--surf);
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--tx); text-decoration: underline; text-underline-offset: 0.12em; }
