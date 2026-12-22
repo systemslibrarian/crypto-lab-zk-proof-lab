@@ -1,9 +1,17 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 export default defineConfig({
+  worker: { format: 'es' as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'zk-proof-lab-python-kit.zip', prefix: 'zk-proof-lab-python-kit' }),
+  ],
   base: '/crypto-lab-zk-proof-lab/',
   build: {
+    target: 'es2022',
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),

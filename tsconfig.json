@@ -9,7 +9,7 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
   "include": [
     "js/shared.js",
@@ -22,6 +22,7 @@
     "js/gkr.js",
     "js/sumcheck-ui.js",
     "tests/unit/**/*.ts",
+    "src/**/*.ts",
     "vite.config.ts"
   ],
   "exclude": [

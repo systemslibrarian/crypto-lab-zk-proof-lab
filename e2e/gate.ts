@@ -427,7 +427,11 @@ export async function boot(
   page.setDefaultTimeout(20_000);
   await page.setViewportSize(viewport);
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: theme });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Only in the top frame: the Challenge runs Python in a sandboxed frame, where localStorage throws.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   await page.goto(spec.path);
   expect(
     await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches),
@@ -529,6 +533,19 @@ const LOBBY: PageSpec = {
     await page.locator('.tour-close').click();
     await expect(page.locator('.tour-bar')).toHaveCount(0);
     await scan(page, at('guided tour dismissed'));
+
+    // The Challenge: every folded part open, once with a finished batch and once with a
+    // run that stopped on an error.
+    for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+    await page.locator('#student-load-worked').click();
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+    await expect(page.locator('#student-wins')).toHaveText('10');
+    await scan(page, at('Challenge result'));
+    await page.locator('#student-code').fill('def forge(oracle) -> list:\n    raise RuntimeError("stopped on purpose")\n');
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+    await scan(page, at('Challenge error'));
   },
 };
 

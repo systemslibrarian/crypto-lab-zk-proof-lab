@@ -6,6 +6,8 @@ ZK Proof Lab is an interactive educational demo for zero-knowledge proof workflo
 
 The zero-knowledge property itself is exhibited rather than asserted. The Graph 3-Coloring page carries an **extractor bench** that lets you attack the hiding claim and watch what the attack actually returns. Attack 1 is a bounded brute-force preimage search that hashes ~200,000 candidate `(colour, nonce)` openings with real Web Crypto SHA-256 against the digests the page just published; it recovers nothing, and reports the fraction of the keyspace that budget covered (~2e-34) alongside the average cost of a real break (~5e38 hashes), so the failure reads as a measurement of scale rather than a claim. The identical attacker function is then re-run against the same colours committed under a deliberately weakened 8-bit nonce, where it recovers every opening in 768 hashes — the only variable is the nonce space. Attack 2 is the extractor a verifier could run offline: given only the challenged edges and the opened colour pairs, it enumerates all 3^5 = 243 colourings and keeps every one no round rules out. Because the palette is re-permuted each round, the candidate set converges on the 18 proper colourings of this graph — which is exactly the statement being proved — and never on a single one, while folding in the broken commitments from Attack 1 collapses it to 6.
 
+The lobby ends with a Python Challenge: you write a prover that has no secret and still gets past the lab's own Okamoto verifier from Exhibit 07, first by using two answers to one commitment, then by guessing one-bit challenges, and you measure how often it works.
+
 There are no published known-answer vectors for the interactive Okamoto or GQ protocols. Their tests instead pin the exact RFC 3526 group-14 prime, independently establish that p and q = (p − 1)/2 are prime, recompute the deterministic h derivation, and verify every protocol and extraction equation with independent arithmetic.
 
 ## Exhibits
@@ -18,6 +20,7 @@ There are no published known-answer vectors for the interactive Okamoto or GQ pr
 6. **zk-SNARK Intuition** — a clearly labelled conceptual proving pipeline.
 7. **Beyond Schnorr: representations and RSA roots** — real 2048-bit Okamoto and GQ proofs, two rewind extractors, exhaustive witness independence at toy size, and a deliberately broken e = 3 GQ challenge space.
 8. **Sum-Check and GKR** — the sum-check protocol executed round by round over a selectable prime field (default p = 2^31 − 1) for an explicit low-degree polynomial on {0,1}^v, with every prover polynomial shown, the degree bound and recurrence enforced in every round, each challenge drawn only after its message, and a direct final evaluation; wrong-sum, inconsistent-round, excessive-degree, false-final-evaluation, malformed-transcript and tiny-field exhaustive controls; then the same checked primitive reused for one bounded GKR layer walk over a fixed two-layer add/mult circuit whose wiring, gate values and terminal multilinear-extension evaluation are recomputed independently.
+9. **Challenge (on the lobby page)** — write a prover without the secret in Python, run it against the Okamoto verifier of Exhibit 07 in fresh games, and compare the measured success rate with your prediction.
 
 ## When to Use It
 
@@ -68,6 +71,43 @@ The demo lets users run eight exhibits, execute protocol rounds, simulate cheati
 
 The tests reproduce Thaler's published sum-check worked example. For the lab-specific bounded GKR circuit, they independently recompute the hypercube sum, every round polynomial, every multilinear extension and every wiring predicate; the tiny-field census compares the verifier's counts with a separately derived root-count formula.
 
+## Challenge: pass the verifier without the secret
+
+The Challenge panel stands at the end of the lobby page, before Further reading. You write
+`def forge(oracle) -> list:` in Python, and the page runs it in fresh games. Every game makes a new
+secret pair (α, β) and its statement u = g^α h^β mod p in RFC 3526 group 14, exactly as in
+Exhibit 07. Your program never receives the pair.
+
+- What the program receives: `oracle.info()` (free, up to 8 calls) returns p, q, g, h and u as
+  decimal text and the number of rounds. `oracle.commit(str(u_t))` sends the commitment of the
+  next round and returns the verifier's challenge, which is drawn after the commitment arrived.
+  The program may commit once per round and no more.
+- What it returns: a list with one response `[str(z_alpha), str(z_beta)]` per round, every number
+  from 0 to q − 1.
+- How a game is won: the program committed to every round, and the lab's own `okamotoVerify()`
+  accepted every round. It checks the rounds in order and stops at the first refused one. A wrong
+  type, a wrong number or a call over a limit ends the game as an error, never as a win.
+
+| Exercise | What the program gets | Verifier | Predicted success |
+| --- | --- | --- | --- |
+| Two answers for one commitment (reused nonce) | two recorded sessions of the owner with the same commitment | 1 round, c from 0 to q − 1 | 100% for the worked program; about 1 in q for a guess |
+| A one-bit challenge (guess and prepare) | the public values only | 3 rounds, c is 0 or 1 | (1/2)^3 = 12.5% for a prover that prepares every round; no prover without the secret does better |
+
+In the first exercise the two answers z = nonce + c·secret differ only by (c1 − c2)·secret, so the
+secret follows from one division mod q. RFC 8235, section 6, describes the same failure for Schnorr.
+In the second exercise a prover picks its response first and solves the check for the commitment,
+u_t = g^α_z h^β_z u^(−guess). It passes a round exactly when the challenge equals its guess. The
+same program loses every game of the first exercise, whose challenge comes from 0 to q − 1.
+
+The Schnorr exhibit is not used for the game: with p = 2053 and a generator of order 2052, any
+program finds x by trying every exponent and then passes as an honest prover.
+
+The take-home kit (`python/`, offered on the page as `zk-proof-lab-python-kit.zip`) plays the same
+games with the Python standard library only: starters, worked solutions, a separate Python version
+of the verifier and the rules in `oracle.py`, `run_game.py`, tests, and fixtures that were computed
+outside this repository with Python's `pow()` and `hashlib` (p as OpenSSL prints its built-in
+group `modp_2048`).
+
 ## How to Run Locally
 
 ```bash
@@ -75,6 +115,17 @@ git clone https://github.com/systemslibrarian/crypto-lab-zk-proof-lab
 cd crypto-lab-zk-proof-lab
 npm install
 npm run dev
+```
+
+## Build & Verify
+
+```bash
+npm run typecheck                  # tsc over the crypto core, the Challenge and the unit tests
+npm test                           # 13 Python kit tests, then 108 Vitest unit tests (10 for the Challenge)
+npm run build                      # checks the reading list, then builds dist/
+npm run test:a11y                  # 92 Playwright tests, 16 of them for the Challenge
+npm run test:mutations             # the lab's 15 source mutations for Exhibits 07 and 08
+npm run test:challenge-mutations   # 47 deliberate mistakes in the Challenge game, each caught by its named test
 ```
 
 ## Related Demos

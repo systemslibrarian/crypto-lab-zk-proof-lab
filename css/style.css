@@ -267,3 +267,48 @@ button:active{transform:translateY(1px)}
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--tx); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The shared stylesheet draws the callout and the two badges with --accent, which this lab does not define. */
+.challenge-callout, #challenge { --accent: var(--acc2); }
+.challenge-callout { margin: 0 0 20px; background: var(--chip); }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--elev);
+  --student-surface: var(--surf);
+  --student-surface-2: var(--elev);
+  --student-surface-3: var(--bord);
+  --student-border: var(--bord-ctl);
+  --student-border-strong: var(--bord-ctl);
+  --student-text: var(--tx);
+  --student-text-dim: var(--tx2);
+  --student-text-muted: var(--tx3);
+  --student-accent: var(--acc2);
+  --student-accent-hover: var(--acc2);
+  --student-accent-ink: var(--bg);
+  --student-neutral: var(--tx2);
+  --student-neutral-bg: var(--elev);
+  --student-warning: var(--warn);
+  --student-warning-bg: rgba(251, 191, 36, .1);
+  --student-alarm: var(--err);
+  --student-alarm-bg: rgba(248, 113, 113, .1);
+  --student-alarm-ink: var(--tx);
+  --student-ok: var(--ok);
+  --student-ok-bg: rgba(52, 211, 153, .1);
+  --student-ok-ink: var(--tx);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  margin: 0 0 20px;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  /* The site header stays at the top of the window; a #share= link scrolls this element below it. */
+  scroll-margin-top: 5rem;
+}
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+/* A run that sends a Python int stops with a message that holds the whole 617-digit number: let it wrap. */
+#challenge :is(#student-state, #student-trial) { overflow-wrap: anywhere; }
