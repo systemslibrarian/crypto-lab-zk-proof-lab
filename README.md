@@ -128,18 +128,6 @@ npm run test:mutations             # the lab's 15 source mutations for Exhibits 
 npm run test:challenge-mutations   # 47 deliberate mistakes in the Challenge game, each caught by its named test
 ```
 
-## Related Demos
-
-- [crypto-lab-zk-arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) — side-by-side comparison of zk-SNARK and zk-STARK proof-system tradeoffs.
-- [crypto-lab-snark-arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/) — compares zk-SNARK constructions (Groth16, PLONK) and their trusted setup.
-- [crypto-lab-stark-tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) — transparent, post-quantum zk-STARKs built on AIR constraints and FRI.
-- [crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — hash and Pedersen commitments demonstrating the binding and hiding properties.
-- [crypto-lab-bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) — short range proofs with no trusted setup via the inner-product argument.
-- [crypto-lab-schnorr-forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) — same-commitment nonce reuse turned into Schnorr key recovery.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — Chaum–Pedersen proofs for threshold partial decryptions.
-- [crypto-lab-credential-veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) — a Chaum–Pedersen OR proof inside a hidden age predicate.
-- [crypto-lab-rsa-forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) — interactive RSA failure modes and attacks.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -170,10 +158,30 @@ crashes, missing tests, and setup failures cannot count as kills.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original zero-knowledge paper.** S. Goldwasser, S. Micali, C. Rackoff. The Knowledge Complexity of Interactive Proof Systems. SIAM Journal on Computing 18(1), pp. 186–208, 1989. [doi:10.1137/0218012](https://doi.org/10.1137/0218012). Defines zero-knowledge proofs, proofs that convey no knowledge beyond the truth of the statement, and gives the first examples, for quadratic residuosity and nonresiduosity; Exhibit 01 tells the idea as the Ali Baba cave story, and the extractor bench of Exhibit 02 measures what the lab's own transcripts and commitments reveal.
 - **Schnorr proof construction.** F. Hao (editor). Schnorr Non-interactive Zero-Knowledge Proof. RFC 8235, 2017. [doi:10.17487/RFC8235](https://doi.org/10.17487/RFC8235). The published Schnorr non-interactive proof specification; an Informational RFC.
+- **Weak Fiat-Shamir attacks.** Q. Dao, J. Miller, O. Wright, P. Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023. [doi:10.1109/sp46215.2023.10179408](https://doi.org/10.1109/sp46215.2023.10179408). Finds 30 open-source implementations, across 12 modern proof systems, that apply Fiat-Shamir in its so-called weak form, and gives knowledge-soundness attacks on four of them, building on earlier weak Fiat-Shamir breaks of Schnorr's discrete-log proof; Exhibit 05 makes that Schnorr proof non-interactive with a challenge hashed from R, the public key y and the message, and shows a different failure, a challenge cut down to 50 values.
+- **Okamoto identification scheme.** T. Okamoto. Provably Secure and Practical Identification Schemes and Corresponding Signature Schemes. Advances in Cryptology — CRYPTO ’92, pp. 31–53, 1993. [doi:10.1007/3-540-48071-4_3](https://doi.org/10.1007/3-540-48071-4_3). Gives identification schemes with security proofs and the signature schemes that follow from them, among them the proof of knowledge of a representation u = g^α h^β that Exhibit 07 runs in the RFC 3526 group; the Challenge asks for a prover that passes this verifier without knowing α and β.
 - **Finite-field group parameters.** T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003. [doi:10.17487/RFC3526](https://doi.org/10.17487/RFC3526). The MODP group-parameter reference for the separate finite-field proof components.
+- **Original sum-check technique.** C. Lund, L. Fortnow, H. Karloff, N. Nisan. Algebraic Methods for Interactive Proof Systems. Journal of the ACM 39(4), pp. 859–868, 1992. [doi:10.1145/146585.146605](https://doi.org/10.1145/146585.146605). Introduces the algebraic technique for interactive proofs that became the sum-check protocol and uses it to give every language in the polynomial-time hierarchy an interactive proof; Exhibit 08 runs the sum-check protocol round by round over a prime field against provers that lie about the sum, a round, the degree or the final evaluation.
 - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+- **Survey of proofs, arguments and zero-knowledge.** J. Thaler. Proofs, Arguments, and Zero-Knowledge. Foundations and Trends in Privacy and Security 4(2–4), pp. 117–660, 2022. [doi:10.1561/3300000030](https://doi.org/10.1561/3300000030). Surveys interactive proofs, arguments and zero-knowledge and treats the main approaches to efficient zero-knowledge arguments in one framework; the README's sources for Exhibit 08 name a 2023 manuscript version of this text as the source of the exhibit's notation and of the worked sum-check example that the unit tests reproduce.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/)
+- [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/)
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+
+<!-- END GENERATED RELATED DEMOS -->

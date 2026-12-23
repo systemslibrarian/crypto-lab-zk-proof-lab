@@ -59,6 +59,95 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1137/0218012",
+      "title": "The Knowledge Complexity of Interactive Proof Systems",
+      "authors": [
+        "Shafi Goldwasser",
+        "Silvio Micali",
+        "Charles Rackoff"
+      ],
+      "year": 1989,
+      "venue": "SIAM Journal on Computing",
+      "volume": "18",
+      "issue": "1",
+      "pages": "186-208",
+      "catalogId": "CL10142",
+      "citation": "S. Goldwasser, S. Micali, C. Rackoff. The Knowledge Complexity of Interactive Proof Systems. SIAM Journal on Computing 18(1), pp. 186–208, 1989.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0218012",
+      "checkNote": "Title, year and first author match the catalog row; the OpenAlex abstract defines zero-knowledge proofs and gives the quadratic residuosity and nonresiduosity examples."
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179408",
+      "title": "Weak Fiat-Shamir Attacks on Modern Proof Systems",
+      "authors": [
+        "Quang Dao",
+        "Jim Miller",
+        "Opal Wright",
+        "Paul Grubbs"
+      ],
+      "year": 2023,
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP)",
+      "pages": "199-216",
+      "catalogId": "EP2023-0691",
+      "citation": "Q. Dao, J. Miller, O. Wright, P. Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179408",
+      "checkNote": "Title, year and first author match the catalog row; the OpenAlex abstract reports 30 weak Fiat-Shamir implementations affecting 12 proof systems, attacks on four of them, and earlier weak Fiat-Shamir breaks of Schnorr's discrete-log proof."
+    },
+    {
+      "doi": "10.1007/3-540-48071-4_3",
+      "title": "Provably Secure and Practical Identification Schemes and Corresponding Signature Schemes",
+      "authors": [
+        "Tatsuaki Okamoto"
+      ],
+      "year": 1993,
+      "venue": "Advances in Cryptology — CRYPTO ’92",
+      "pages": "31-53",
+      "catalogId": "CL14636",
+      "citation": "T. Okamoto. Provably Secure and Practical Identification Schemes and Corresponding Signature Schemes. Advances in Cryptology — CRYPTO ’92, pp. 31–53, 1993.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48071-4_3",
+      "checkNote": "Title matches the catalog row, which has no year or authors; OpenAlex names Tatsuaki Okamoto as the only author and gives pages 31-53, and its year 2007 is the date of the Springer online edition of the CRYPTO ’92 proceedings. OpenAlex has no abstract for this paper; the note states only what the title says and what Exhibit 07 and the Challenge card already cite it for."
+    },
+    {
+      "doi": "10.1145/146585.146605",
+      "title": "Algebraic methods for interactive proof systems",
+      "authors": [
+        "Carsten Lund",
+        "Lance Fortnow",
+        "Howard J. Karloff",
+        "Noam Nisan"
+      ],
+      "year": 1992,
+      "venue": "Journal of the ACM",
+      "volume": "39",
+      "issue": "4",
+      "pages": "859-868",
+      "catalogId": null,
+      "citation": "C. Lund, L. Fortnow, H. Karloff, N. Nisan. Algebraic Methods for Interactive Proof Systems. Journal of the ACM 39(4), pp. 859–868, 1992.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/146585.146605",
+      "checkNote": "The catalog holds only the FOCS 1990 conference version (CL17706, doi:10.1109/fscs.1990.89518, same title and authors); this entry cites the J. ACM journal version that Exhibit 08 links and the README read. The OpenAlex abstract describes the algebraic technique and the interactive proofs for the polynomial-time hierarchy."
+    },
+    {
+      "doi": "10.1561/3300000030",
+      "title": "Proofs, Arguments, and Zero-Knowledge",
+      "authors": [
+        "Justin Thaler"
+      ],
+      "year": 2022,
+      "venue": "Foundations and Trends in Privacy and Security",
+      "volume": "4",
+      "issue": "2-4",
+      "pages": "117-660",
+      "catalogId": null,
+      "citation": "J. Thaler. Proofs, Arguments, and Zero-Knowledge. Foundations and Trends in Privacy and Security 4(2–4), pp. 117–660, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1561/3300000030",
+      "checkNote": "Not in the Master Catalog (no row by title or by author with this DOI). The OpenAlex abstract describes a survey of interactive proofs, arguments and zero-knowledge that covers the approaches to efficient zero-knowledge arguments in a unified manner."
     }
   ]
 }

@@ -1,11 +1,35 @@
 [
   {
+    "label": "Original zero-knowledge paper",
+    "citation": "S. Goldwasser, S. Micali, C. Rackoff. The Knowledge Complexity of Interactive Proof Systems. SIAM Journal on Computing 18(1), pp. 186–208, 1989.",
+    "doi": "10.1137/0218012",
+    "catalogId": "CL10142",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines zero-knowledge proofs, proofs that convey no knowledge beyond the truth of the statement, and gives the first examples, for quadratic residuosity and nonresiduosity; Exhibit 01 tells the idea as the Ali Baba cave story, and the extractor bench of Exhibit 02 measures what the lab's own transcripts and commitments reveal."
+  },
+  {
     "doi": "10.17487/RFC8235",
     "citation": "F. Hao (editor). Schnorr Non-interactive Zero-Knowledge Proof. RFC 8235, 2017.",
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "label": "Schnorr proof construction",
     "note": "The published Schnorr non-interactive proof specification; an Informational RFC."
+  },
+  {
+    "label": "Weak Fiat-Shamir attacks",
+    "citation": "Q. Dao, J. Miller, O. Wright, P. Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023.",
+    "doi": "10.1109/sp46215.2023.10179408",
+    "catalogId": "EP2023-0691",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds 30 open-source implementations, across 12 modern proof systems, that apply Fiat-Shamir in its so-called weak form, and gives knowledge-soundness attacks on four of them, building on earlier weak Fiat-Shamir breaks of Schnorr's discrete-log proof; Exhibit 05 makes that Schnorr proof non-interactive with a challenge hashed from R, the public key y and the message, and shows a different failure, a challenge cut down to 50 values."
+  },
+  {
+    "label": "Okamoto identification scheme",
+    "citation": "T. Okamoto. Provably Secure and Practical Identification Schemes and Corresponding Signature Schemes. Advances in Cryptology — CRYPTO ’92, pp. 31–53, 1993.",
+    "doi": "10.1007/3-540-48071-4_3",
+    "catalogId": "CL14636",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives identification schemes with security proofs and the signature schemes that follow from them, among them the proof of knowledge of a representation u = g^α h^β that Exhibit 07 runs in the RFC 3526 group; the Challenge asks for a prover that passes this verifier without knowing α and β."
   },
   {
     "doi": "10.17487/RFC3526",
@@ -16,11 +40,27 @@
     "note": "The MODP group-parameter reference for the separate finite-field proof components."
   },
   {
+    "label": "Original sum-check technique",
+    "citation": "C. Lund, L. Fortnow, H. Karloff, N. Nisan. Algebraic Methods for Interactive Proof Systems. Journal of the ACM 39(4), pp. 859–868, 1992.",
+    "doi": "10.1145/146585.146605",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the algebraic technique for interactive proofs that became the sum-check protocol and uses it to give every language in the polynomial-time hierarchy an interactive proof; Exhibit 08 runs the sum-check protocol round by round over a prime field against provers that lie about the sum, a round, the degree or the final evaluation."
+  },
+  {
     "label": "SHA-2 component",
     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The defining SHA-256 and SHA-512 function specification for the hash component."
+  },
+  {
+    "label": "Survey of proofs, arguments and zero-knowledge",
+    "citation": "J. Thaler. Proofs, Arguments, and Zero-Knowledge. Foundations and Trends in Privacy and Security 4(2–4), pp. 117–660, 2022.",
+    "doi": "10.1561/3300000030",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Surveys interactive proofs, arguments and zero-knowledge and treats the main approaches to efficient zero-knowledge arguments in one framework; the README's sources for Exhibit 08 name a 2023 manuscript version of this text as the source of the exhibit's notation and of the worked sum-check example that the unit tests reproduce."
   }
 ]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "zk-arena",
+    "title": "ZK Arena"
+  },
+  {
+    "id": "schnorr-forge",
+    "title": "Schnorr Forge"
+  },
+  {
+    "id": "commit-gate",
+    "title": "Commit Gate"
+  },
+  {
+    "id": "snark-arena",
+    "title": "SNARK Arena"
+  },
+  {
+    "id": "stark-tower",
+    "title": "STARK Tower"
+  },
+  {
+    "id": "bulletproofs",
+    "title": "Bulletproofs"
+  }
+]
