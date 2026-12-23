@@ -121,11 +121,15 @@ test.describe('Python Challenge in this lab', () => {
     await expect(reference).not.toContainText('return m, t');
   });
 
-  test('the lobby menu ends with the Challenge, and every link lands below the page header', async ({ page, context }) => {
+  test('the exhibit strip ends with the Challenge, and every link lands below the page header', async ({ page, context }) => {
     await page.goto('.');
-    const menu = page.locator('nav[aria-label="Primary"] a');
-    await expect(menu.last()).toHaveText('Challenge');
-    await menu.last().click();
+    // The exhibit strip ends with the Challenge. Its number is hidden from assistive technology, so the link is
+    // named by its title alone.
+    const last = page.locator('nav.exhibit-strip a.exhibit-strip-item').last();
+    await expect(last).toHaveAccessibleName('Challenge');
+    await expect(last.locator('.exhibit-strip-num')).toHaveText('09');
+    await expect(last).toHaveAttribute('href', '#challenge');
+    await last.click();
     await expect(page).toHaveURL(/#challenge$/);
     await expectLanding(page);
 
