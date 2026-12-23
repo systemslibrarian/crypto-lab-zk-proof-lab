@@ -129,15 +129,36 @@ async function expectNotBlank(page: Page, label: string): Promise<void> {
  * The rule enforced here is narrow enough to be objective: a hidden subtree may
  * hold glyphs (arrows, check marks, geometric marks — decoration that carries
  * no meaning a screen-reader user is missing), but not letters or digits.
+ *
+ * One exception, which the shared page layout of every lab requires: the
+ * two-digit number of an exhibit-strip cell
+ * (`<span class="exhibit-strip-num" aria-hidden="true">01</span>`), so each
+ * link is named by its exhibit title alone. It loses nothing a screen-reader
+ * user needs, because the strip is an ordered list that announces each item's
+ * position, and it does not escape the contrast gate: `auditContrast`
+ * measures exactly these numbers despite their `aria-hidden`. The match is
+ * strict (two digits, directly inside a strip link of an ordered list, next
+ * to a non-empty title), so any other hidden word or digit still fails here.
  */
 export async function expectNoLiveTextAriaHidden(page: Page, label: string): Promise<void> {
   const hidden = await page.evaluate(() => {
     const out: string[] = [];
+    const isStripNumber = (el: Element): boolean => {
+      if (!el.matches('nav.exhibit-strip > ol > li > a.exhibit-strip-item > span.exhibit-strip-num')) return false;
+      if (!/^\d{2}$/.test((el.textContent ?? '').trim())) return false;
+      const title = Array.from(el.parentElement!.childNodes)
+        .filter((n) => n !== el)
+        .map((n) => n.textContent ?? '')
+        .join('')
+        .trim();
+      return /[A-Za-z]/.test(title);
+    };
     for (const el of Array.from(document.querySelectorAll('[aria-hidden="true"]'))) {
       // Only the outermost hidden ancestor matters; nested ones repeat it.
       if (el.parentElement?.closest('[aria-hidden="true"]')) continue;
       const text = (el.textContent ?? '').trim();
       if (!/[A-Za-z0-9]/.test(text)) continue;
+      if (isStripNumber(el)) continue;
       out.push(
         `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}` +
           `${el.getAttribute('class') ? '.' + el.getAttribute('class')!.trim().split(/\s+/).join('.') : ''}` +

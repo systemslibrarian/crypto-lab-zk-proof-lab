@@ -586,11 +586,19 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
      * here may hide a real value behind that attribute. The only `aria-hidden`
      * subtree these pages create at runtime is the confetti layer, which holds
      * no text and is suppressed entirely under reduced motion.
+     *
+     * One painted, hidden text is measured anyway: the two-digit number of an
+     * exhibit-strip cell (`isStripNumber`). The shared page layout hides it so
+     * each link is named by its title alone, and measuring it here closes the
+     * gap described above for it, as `expectNoLiveTextAriaHidden` requires.
      */
+    const isStripNumber = (el: Element): boolean =>
+      el.matches('.exhibit-strip-item > span.exhibit-strip-num[aria-hidden="true"]') &&
+      /^\d{2}$/.test((el.textContent ?? '').trim());
     const ariaHidden = (el: Element): boolean => {
       let n: Element | null = el;
       while (n) {
-        if (n.getAttribute('aria-hidden') === 'true') return true;
+        if (n.getAttribute('aria-hidden') === 'true' && !isStripNumber(n)) return true;
         n = n.parentElement;
       }
       return false;
