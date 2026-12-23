@@ -5,7 +5,7 @@
     "doi": "10.1137/0218012",
     "catalogId": "CL10142",
     "checkedUtc": "2026-12-23",
-    "note": "Defines zero-knowledge proofs, proofs that convey no knowledge beyond the truth of the statement, and gives the first examples, for quadratic residuosity and nonresiduosity; Exhibit 01 tells the idea as the Ali Baba cave story, and the extractor bench of Exhibit 02 measures what the lab's own transcripts and commitments reveal."
+    "note": "Defines zero-knowledge proofs, proofs that convey no knowledge beyond the truth of the statement, and gives examples for quadratic residuosity and nonresiduosity, the first zero-knowledge proofs for languages not known to be efficiently recognizable; Exhibit 01 tells the idea as the Ali Baba cave story, and the extractor bench of Exhibit 02 measures what the lab's own transcripts and commitments reveal."
   },
   {
     "doi": "10.17487/RFC8235",
@@ -21,7 +21,7 @@
     "doi": "10.1109/sp46215.2023.10179408",
     "catalogId": "EP2023-0691",
     "checkedUtc": "2026-12-23",
-    "note": "Finds 30 open-source implementations, across 12 modern proof systems, that apply Fiat-Shamir in its so-called weak form, and gives knowledge-soundness attacks on four of them, building on earlier weak Fiat-Shamir breaks of Schnorr's discrete-log proof; Exhibit 05 makes that Schnorr proof non-interactive with a challenge hashed from R, the public key y and the message, and shows a different failure, a challenge cut down to 50 values."
+    "note": "Finds 30 open-source implementations, across 12 modern proof systems, that apply Fiat-Shamir in its so-called weak form, and gives knowledge-soundness attacks on four of these systems; it notes that earlier work broke Schnorr's discrete-log proof the same way. Exhibit 05 makes that Schnorr proof non-interactive with a challenge hashed from R, the public key y and the message, and shows a different failure, a challenge cut down to 50 values."
   },
   {
     "label": "Okamoto identification scheme",
@@ -29,7 +29,7 @@
     "doi": "10.1007/3-540-48071-4_3",
     "catalogId": "CL14636",
     "checkedUtc": "2026-12-23",
-    "note": "Gives identification schemes with security proofs and the signature schemes that follow from them, among them the proof of knowledge of a representation u = g^α h^β that Exhibit 07 runs in the RFC 3526 group; the Challenge asks for a prover that passes this verifier without knowing α and β."
+    "note": "Gives provably secure identification schemes and their corresponding signature schemes; Exhibit 07 and the Challenge card cite it for the Okamoto scheme that Exhibit 07 runs in the RFC 3526 group, a proof of knowledge of a representation u = g^α h^β, and the Challenge asks for a prover that passes this verifier without knowing α and β."
   },
   {
     "doi": "10.17487/RFC3526",
@@ -45,7 +45,7 @@
     "doi": "10.1145/146585.146605",
     "catalogId": null,
     "checkedUtc": "2026-12-23",
-    "note": "Introduces the algebraic technique for interactive proofs that became the sum-check protocol and uses it to give every language in the polynomial-time hierarchy an interactive proof; Exhibit 08 runs the sum-check protocol round by round over a prime field against provers that lie about the sum, a round, the degree or the final evaluation."
+    "note": "Presents an algebraic technique for building interactive proofs and uses it to give every language in the polynomial-time hierarchy an interactive proof; the README's sources for Exhibit 08 attribute the sum-check protocol to this paper, and the exhibit runs that protocol round by round over a prime field against provers that lie about the sum, a round, the degree or the final evaluation."
   },
   {
     "label": "SHA-2 component",
