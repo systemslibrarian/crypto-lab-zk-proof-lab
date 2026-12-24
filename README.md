@@ -121,7 +121,7 @@ npm run dev
 
 ```bash
 npm run typecheck                  # tsc over the crypto core, the Challenge and the unit tests
-npm test                           # 13 Python kit tests, then 108 Vitest unit tests (10 for the Challenge)
+npm test                           # 20 Python kit tests, then 108 Vitest unit tests (10 for the Challenge)
 npm run build                      # checks the reading list, then builds dist/
 npm run test:a11y                  # 92 Playwright tests, 16 of them for the Challenge
 npm run test:mutations             # the lab's 15 source mutations for Exhibits 07 and 08
