@@ -93,6 +93,9 @@ test.describe('Python Challenge in this lab', () => {
 
     await page.locator('#student-worked summary').click();
     await expect(page.locator('#student-worked-code')).toHaveText(ONE_BIT.solution);
+    // After a wrong guess, responses that pass still exist (the unit tests count them), so the text may not deny it.
+    await expect(page.locator('#student-reference-explanation')).toContainText('If not, you cannot find a response that saves the round');
+    await expect(page.locator('#student-worked')).not.toContainText(/no response (can|would)/i);
     await expectError(page, `${LAB.define}\n    oracle.commit("4"); return [["1", "2"]]\n`, /This session has 3 rounds, so return a list of 3 responses, but your list has 1/);
     await expectError(page, `${LAB.define}\n    return [oracle.commit("4") for _ in range(4)]\n`, /Over budget: this game allows 3 oracle calls/);
   });

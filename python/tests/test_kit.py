@@ -119,6 +119,16 @@ class ExerciseTests(unittest.TestCase):
         self.assertEqual(won, [list(guesses) == [(s >> bit) & 1 for bit in range(3)] for s in range(8)])
         self.assertEqual(sum(won), 1)
 
+    def test_after_a_wrong_guess_a_passing_response_exists_but_needs_the_secret(self):
+        u_t = prepared(0)
+        shifted = tuple((z + secret) % oracle.Q for z, secret in zip(Z, SECRET))
+        self.assertFalse(oracle.verify(U, u_t, 1, *Z).accepted)
+        self.assertTrue(oracle.verify(U, u_t, 1, *shifted).accepted)
+        # So the worked program may not say that there is no such response.
+        text = (ROOT / "solutions" / "one_bit_challenge.py").read_text(encoding="utf-8")
+        self.assertIn("If not, you cannot find a response that passes.", text)
+        self.assertNotIn("no response", text.lower())
+
     def test_the_worked_program_wins_when_its_guesses_are_right(self):
         fake = types.ModuleType("secrets")
         fake.randbelow = lambda n: 1 if n == 2 else 12345  # every guess is 1

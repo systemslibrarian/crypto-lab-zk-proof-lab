@@ -3,7 +3,7 @@ import type { StudentGame } from 'crypto-lab-hidden-bit/experiments';
 import { describe, expect, it } from 'vitest';
 
 import { egcd, modpowBig } from '../../js/shared.js';
-import { okamotoExtract, okamotoVerify } from '../../js/sigma.js';
+import { TOY_OKAMOTO_PARAMS, okamotoExtract, okamotoVerify } from '../../js/sigma.js';
 import {
   EXERCISES,
   INFO_LIMIT,
@@ -168,6 +168,32 @@ describe('ZK Proof Lab Challenge: a prover without the secret', () => {
     for (const uT of commitments) await commit(unprepared, uT);
     const lost = await unprepared.finish(unprepared.parseResult([['1', '2'], ['3', '4'], ['5', '6']]));
     expect(lost).toMatchObject({ won: false, title: 'The verifier refused round 1' });
+  });
+
+  it('still has passing responses after a wrong guess, but two answers to one commitment give the pair', SLOW, async () => {
+    const group = await labGroup();
+    const u = big(fixture.u);
+    // Prepared for c = 0, but the verifier draws c = 1: the prepared response fails, and the owner's shift of it passes.
+    const answer = PREPARED[0]!;
+    const uT = prepared(group, u, 0n, answer);
+    const other = { zAlpha: (answer.zAlpha + SECRET.alpha) % group.q, zBeta: (answer.zBeta + SECRET.beta) % group.q };
+    expect(okamotoVerify(group, { u, uT, c: 1n, ...answer }).ok).toBe(false);
+    expect(okamotoVerify(group, { u, uT, c: 1n, ...other }).ok).toBe(true);
+    // Whoever has both responses can calculate the pair, so a prover without it cannot find the second one.
+    expect(okamotoExtract(group, { u, uT, c: 1n, ...other }, { u, uT, c: 0n, ...answer })).toMatchObject({ ...SECRET, ok: true });
+
+    // In the lab's toy group, all responses can be tried: q of the q² pass, for every commitment and both challenges.
+    const toy = TOY_OKAMOTO_PARAMS;
+    const all = Array.from({ length: Number(toy.q) }, (_, value) => BigInt(value));
+    const toyU = statementOf(toy, { alpha: 5n, beta: 7n });
+    const passing = all.flatMap((r) => [0n, 1n].map((c) => all.flatMap((zAlpha) => all.filter((zBeta) =>
+      okamotoVerify(toy, { u: toyU, uT: modpowBig(toy.g, r, toy.p), c, zAlpha, zBeta }).ok)).length));
+    expect(passing).toEqual(Array(2 * all.length).fill(all.length));
+
+    // So the worked program may say that you cannot find such a response, and not that there is none.
+    const worked = readFileSync(new URL('../../python/solutions/one_bit_challenge.py', import.meta.url), 'utf8');
+    expect(worked).toContain('# If c == guess, this response passes. If not, you cannot find a response that passes.');
+    expect(worked).not.toMatch(/no response/i);
   });
 
   it('draws a new secret, a new nonce and every challenge after its commitment', SLOW, async () => {

@@ -16,6 +16,6 @@ def forge(oracle) -> list:
         u_t = pow(g, z_alpha, p) * pow(h, z_beta, p) * pow(u, -guess, p) % p
         c = int(oracle.commit(str(u_t)))
 
-        # If c == guess, this response passes. If not, no response would pass this round.
+        # If c == guess, this response passes. If not, you cannot find a response that passes.
         responses.append([str(z_alpha), str(z_beta)])
     return responses
