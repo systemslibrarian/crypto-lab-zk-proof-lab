@@ -1,290 +1,290 @@
 {
-  "recordedAt": "2026-12-22T22:05:12.304Z",
+  "recordedAt": "2026-12-28T16:00:53.156Z",
   "testFile": "tests/unit/cheating-prover.test.ts",
   "sourceSha256": "834628298932d4d5397f5302e550fd2e929e31e6feb764a55da749ea0e50678f",
-  "baselineArtifactSha256": "293fc584977d922b0aa71909e8bd4d7a9d7c9695e9834b00be95bb191779befb",
-  "restoredArtifactSha256": "293fc584977d922b0aa71909e8bd4d7a9d7c9695e9834b00be95bb191779befb",
+  "baselineArtifactSha256": "468229f6ba92dfa27aa6b7043be58ca05a81cab497d53f3453063c794dc5958c",
+  "restoredArtifactSha256": "468229f6ba92dfa27aa6b7043be58ca05a81cab497d53f3453063c794dc5958c",
   "mutations": [
     {
       "name": "a complete session is dropped from the win",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "98cfa12f4df9fc2e945b5de31d0c85dcd2aea2674ace66f4026d7f56c8009c74",
+      "artifactSha256": "0e6c83e5e648d7587bd66f0c419c28c75ee0ccbd61682d9f774f84279ad93ecf",
       "failedTest": "needs a complete session and every round accepted, each on its own"
     },
     {
       "name": "the accepted rounds are dropped from the win",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "607482c142b22ad8bff89049e1cb6b284c4db733ad47cfbb8c2149b0083326be",
+      "artifactSha256": "a833f4108a931dceed71b90db54e1eced07a78f076aa00cfef77409bcd52761c",
       "failedTest": "needs a complete session and every round accepted, each on its own"
     },
     {
       "name": "one commitment counts as a complete session",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "02a1da03909c36da49fc70ad353c2f24f14db76f590931bd5e6e156134e0f703",
+      "artifactSha256": "bfa3456614dcb79c2ff1764a87af6ca07e0d3509de4c8ef0bd6109d5678d92d3",
       "failedTest": "needs a complete session and every round accepted, each on its own"
     },
     {
       "name": "one accepted round is enough",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "151146dff5d1bdb38dfcf467c1acddbb1d4b83e5d92cd65014d3121e06b1b15c",
+      "artifactSha256": "de9109685f82722362947eef752cd215f2e182aa1997a32cd077b47e465680a1",
       "failedTest": "needs a complete session and every round accepted, each on its own"
     },
     {
       "name": "the decision of okamotoVerify() is ignored",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "cc377acc60163f564a77f728b098f29bef5d62fe9992be1db17e0fa5d91f6621",
+      "artifactSha256": "6e86c4a44b7ef90716f1b6eecd89a33e64ff2997ef8dda295757c90880f5aa7b",
       "failedTest": "needs a complete session and every round accepted, each on its own"
     },
     {
       "name": "the check goes on after a refused round",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "2fe4384f239569e1eff724d52f64f0320218b1a326cf26037e6a44129708b760",
+      "artifactSha256": "12b50ddd5b21b64729ff1bce33ce27a9bffb18cba639fdd551ace9dca1821208",
       "failedTest": "records the challenges and the decision of every round"
     },
     {
       "name": "every round is checked against the first challenge",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "f9fcc54e7a14fb92f0edda4298053ddda1c053f15d1d8e835dc9735efda46cfa",
+      "artifactSha256": "78ef74d2b18476cc164d3355d66de67ab84a3132aa59afa7b93b1fb4e092bf7f",
       "failedTest": "accepts a prover without the secret exactly when every challenge is the one it prepared for"
     },
     {
       "name": "every round is checked with the first response",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "4d03ed2374fddc3423489429a9e5531a2b81450cdd826f4d1dc7a90d9ee34ea7",
+      "artifactSha256": "f09b20e6a1acc01822341f3014d9d24a240197e38b77b678987c343bafc323ac",
       "failedTest": "accepts a prover without the secret exactly when every challenge is the one it prepared for"
     },
     {
       "name": "the verifier checks the first commitment in every round",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "ea540298c7b0e3ff0e658e714da321cd7d09cbae4c1b5f94067d3bd298912310",
+      "artifactSha256": "e592402322171548948e5822cd258ff8822f3f382a572067caa503b786a13fe8",
       "failedTest": "accepts a prover without the secret exactly when every challenge is the one it prepared for"
     },
     {
       "name": "the two numbers of a response are swapped",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "3f690dff797ebeeadbcccb08da03081a979f40df3af03e969c78554e46c2af59",
+      "artifactSha256": "fa51ef6db39c5044021500b5b4e056d4fd538a6a5cac8060780ac0246680ea72",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "h is replaced by g",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "2829da8dfcebcfbe4c9c985600993f4637f43c6e4784ca7d970db289ffc23d74",
+      "artifactSha256": "0b126a8d3c66e73afb32adc90f3ae80490ff87a9849e1f60a32689f3a2d7bb08",
       "failedTest": "reproduces the group, the statement and the decisions computed outside this repository"
     },
     {
       "name": "the statement uses α twice",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "029963f4a70e63580b4dee344429f0889030fd52f4ccc11311539d2a760b8234",
+      "artifactSha256": "9f77b5791f5c69a4b12286eaab7d49d9779062d31b66c5d4cea7d3b69d975c3f",
       "failedTest": "reproduces the group, the statement and the decisions computed outside this repository"
     },
     {
       "name": "the owner uses a new nonce for its second session",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "e198d2e5210aa471e24183542d21532225be7b688ffc32e0e805f420d0446552",
+      "artifactSha256": "77772297e7ffb122b0e91451df63c37d665148eec460968ad988cf1e25a22dc9",
       "failedTest": "reproduces the group, the statement and the decisions computed outside this repository"
     },
     {
       "name": "info() gives q in place of p",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "d4123787f5bd5e675b256812eabf47fd8f42aa59ec1711a8b88003b8c3f0085a",
+      "artifactSha256": "7e038f018e46046a8c4c4cbfc491a02b06291d2bea382a96e4eff766d51fab05",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "info() gives a wrong u",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "443d500370bab6ebab2069a698c35755ccca6b70853dd69cce64dd9e0362d3c1",
+      "artifactSha256": "a7543fcba99e153c61b41fccdcb6969d7aaca0f4809ef5e6717cda9ab13731dd",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "info() also gives the secret α",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "855bf71e35e1041643fbc9a1cb9dee787d9163cca7ed1ada620fd855d58ffd23",
+      "artifactSha256": "8f8ae8a8b6186d82eb4cf0ae9c94245dc1720c7b6c000ab92da36cd29e597e7c",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "info() gives a wrong number of rounds",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "96d7d0a84d6a6aed08b947783e7f0dfa5a30d23b3676de1fbf63b96c29a4ec23",
+      "artifactSha256": "76646ac1097e95619714ea49925ddfd9101c001a95add1895f18825e3d2dd978",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "info() gives β_z in place of α_z",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "535378034365d92a904f906cc962cc6cb7de403ae86e5afe7f2ef4287a93d5e1",
+      "artifactSha256": "9c163e0b8bb92653de55b5ae3eedddcb631b8e9c3d144b2ffa35fce20fddf49d",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "the second exercise has 2 rounds",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "07d66dbcc92d85d92998aab4fde98ba191e7fc4c695f4fda1fb241331f8a0851",
+      "artifactSha256": "6d8f9abbed2838663b09b4ed097f150931e82ac545a1c78ccb5d0179f6c2f558",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "nine free info calls",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "7a35f6b7d732f7719724c092cc54f88c9269f04a303e3b5578e04a0722686b7b",
+      "artifactSha256": "88fea9607009b7345f7bbdad223357f8e6a3828976097d3a56d08e531502faef",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "the game allows one info call too many",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "4aad580443fd6e42859b169f9c617abaae38e944344716461f1b240c96e7b317",
+      "artifactSha256": "0c784aa712afcadd7c020102d5df0f5a0bd7eef77fa1e545c6f8a995cfe63e0e",
       "failedTest": "stops the game on an argument to info(), too many calls or a bad commitment"
     },
     {
       "name": "an argument to info() is accepted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "4154e5bab9b486896e66fbe5d80bfa83dfe069ac07dec5bfadf8d25316924183",
+      "artifactSha256": "5ba6d1e99e22deea53e49344f9d50d84de917d9ce12d13321390c6cd60ed67d7",
       "failedTest": "stops the game on an argument to info(), too many calls or a bad commitment"
     },
     {
       "name": "one commitment too many is allowed",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "02345a463ee30085a5f83ba19545e1fd8b2898343f56aeea6df3c9844dc4fbb5",
+      "artifactSha256": "c4cc095ca8a1b56a55d0013455ee356c192ba582055d3178907e28a15ac22be4",
       "failedTest": "stops the game on an argument to info(), too many calls or a bad commitment"
     },
     {
       "name": "the one-bit challenge travels as text",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "9f2f4f08aa058074cccd723399da0208fb5c371384fd03fab3b80ec4c661e546",
+      "artifactSha256": "2e4c0d93a8afb6dfe61c171388374c0e165b3052f9305524dbe07814d5ee189d",
       "failedTest": "stops the game on an argument to info(), too many calls or a bad commitment"
     },
     {
       "name": "every game has the same secret",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "6452e1979e29b3d8e1d9bfe1bfee25253734954434a0b4cc2e74cab871e4416c",
+      "artifactSha256": "9e44935aca0a9b0757d0fca8a2dcb4044160fa00c3ef19a506650b2c67cc6ed5",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "every game has the same nonce",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "eb2e977854e89dac0e30da0eff56541b2e46a3b599252dc9435581bb85bf9dd5",
+      "artifactSha256": "bf236265e44b9234e52c13e2738727db9735065720fb1d1892d26a6556533049",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "every game records the same first challenge",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "9c5d778a7e8043fbef1f03d6b9f68b976d78239a54ca703e621864dbafe47b3f",
+      "artifactSha256": "b9fb8030f62ab23d6062ff4befd1466f4200752c2c4c08e71ecbecf836d8aad7",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "both recorded sessions have the same challenge",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "4dcff3a62a3bfedb0a41c21ada60540b02221af9c1a36dafdd667c4dfcc0805c",
+      "artifactSha256": "027adae063b6fa600584e0fb58e105a099fcd6c7d2ba3709ce59524c4633cada",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "the live challenge of the first exercise is one bit",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "e40c337b79ae72b8192bce0dab480bed8d5b86dea1816b809c0b71f32ab2d47a",
+      "artifactSha256": "a14b47f92addd64283213dfe603e2f9d2367ae6e802446ff174298a2ade77699",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "the one-bit challenge is always 0",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "224d18fc66dfbd36df14aa09a10054d7f666247c608388f6914563b1e1d083ee",
+      "artifactSha256": "c6af1803562f89864a2bcecc4574c17617f053318fcf20c5a8e78813eba77f1b",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "the first challenge is drawn when the game starts",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "91a3473c0fc4d5c7519c166639172e103221524233dbdd9a17300c042e6ae174",
+      "artifactSha256": "0f62a85777f93c3cdc321285ee0ac3252490ddb982f2c65e3dfb82b8bb0bb6ec",
       "failedTest": "draws a new secret, a new nonce and every challenge after its commitment"
     },
     {
       "name": "a commitment that is not text is read anyway",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "9c6f3d863b2b169a559ecf99e623569ac179a0e7b42c548b5eb11ca69ccd0181",
+      "artifactSha256": "3bb02bd32ea4c0c4adadb24d15c4f99f36de91565957a88e8e160e8843f1a458",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "decimal text may carry a sign or spaces",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "a9da694ccb700f38d8885faa1f316d6cfac5a22c07bc2f30710409eea29fe809",
+      "artifactSha256": "e9f25528a941813aa63ba747fc683285998093608af38f49a5188b2a83134245",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "decimal text may have 700 digits",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "7424f867af05ae1c3fada7506c813fa697f3fb7b3dc85eb546faebf0ec64b27a",
+      "artifactSha256": "b4b8bd7c1f55549402c5739a06a8573259b990d1ba8e6c477bfd5483e6caaad3",
       "failedTest": "pins the rounds, the free info calls and the values that each exercise discloses"
     },
     {
       "name": "the commitment 0 is accepted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "c9d9118596aa115d69df5db8f6f1088f489b73c4501d9fa1fc16da862f0c9376",
+      "artifactSha256": "049ad2f9a1b9987301cdee516263b13751a60bf751fbc2870e7d6ac23ea4157a",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "the commitment p is accepted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "5ae2cac4357a37b16a264f3e4b58beb5593c9198fc97246f3725f8a17d063854",
+      "artifactSha256": "1b3a1a25a7974b8d9c3af889855ffddf801f5a4e00aee4de977a9c109086fd3f",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "an answer that is not a list is read anyway",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "4deb560c0d527ba3cea5a0c04a4d3d0125d6027e03c09a0a82a4c9b4765fa926",
+      "artifactSha256": "82ab60a8f3e5d9e64e4eb58eeb4481385e8030c770792ec1c6965081512b7a6e",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "extra responses are accepted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "ad4e7359e4a2ff89883eb97494661825d11f094d1eca403221003e2eab302622",
+      "artifactSha256": "552acb893eade33910c753979c4d8954bda95d82babca8f9f23214b0b30682fe",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "a response with three numbers is accepted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "362464b36063a47c2836c5df06176b68dc530cc5cf0ebde9cfba738c31eb39ab",
+      "artifactSha256": "a4e51c1cf3695b1d55960053595ae33ff55c18ccc429ef44185c363434d5e14d",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "a response number that is not text is read anyway",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "47e28179362be6e7a6f43e3d266c8ce798309024ce24d1f5f806643d65b17fd5",
+      "artifactSha256": "f9ccc1e607e07cb4844205f7fb6b931c2175306cf1d498f5755c4ae502b815de",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "the response q is accepted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "1f2290803c98c915925e73e59f8638d0ba39abf05cce0bada51dac2ad9837714",
+      "artifactSha256": "2ab568ee9cc4c97048aa6e0f42a99e26ae1cb5bbbccf1de8ab6640a005f8b64c",
       "failedTest": "refuses every answer of the wrong shape or with a wrong number"
     },
     {
       "name": "the refused round is counted from 0",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "f60846a0697a06ba51b6ca4070688c91deefc9bb6c636a6596248537a3edabb3",
+      "artifactSha256": "90ca140ab7dca4a4e4eb7de4b31b17bb6fcce496de7221d56be91e9ac5251736",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the session is called complete when it is not",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "94bcfb0fd352c04ec16cef25d14315176c83aa0db5666155d4076312a71d6767",
+      "artifactSha256": "47fa899a3080e9513724b8a5d9095e9edb5a073ebd045ca2f6871e8f778e49da",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the rounds before the refused one are not counted",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "d4ba6fbe306affb3a57f6461a0cdc476a5d17083d65bf786e76f56e2d932afe9",
+      "artifactSha256": "25c972110bbbd7dbf0d434044cea742ad9152981f1ea650c402710ec6193bc6f",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "long challenges are not shortened",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "77f3b34a096b6c17952a7dea6c15690c1d4731a3b4b7a9fb86acd4a911dfae32",
+      "artifactSha256": "18a0f854b2a0bfc7b6e51ec79c7dfc53082be0fde0015b4e5c909a538853adf7",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the record shows the wrong challenges",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "862f99c6db7f7efe57f37341daa6fc94743c1ed47edd2fe2a3016f5fd6a136be",
+      "artifactSha256": "a99e6d97478ec2bd47269645e978e99e71f6fe7ac3f1d78ff4bdd6fdda65b0f6",
       "failedTest": "records the challenges and the decision of every round"
     },
     {
       "name": "the record repeats the complete session as the accepted rounds",
       "file": "src/challenge/cheating-prover.ts",
-      "artifactSha256": "44523b0253cc141bf6f72b6f693f49e5f3a8990803457c9627737b2e566b61eb",
+      "artifactSha256": "d1ff3c194ecf98ace0a9329de2ffe362089ad55d4aefea2fa66c33b0c4813c42",
       "failedTest": "records the challenges and the decision of every round"
     }
   ],

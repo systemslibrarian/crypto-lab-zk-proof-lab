@@ -14,7 +14,10 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
+        // This key names the lobby's entry script. `index` publishes it as
+        // assets/index-<hash>.js, which the Crypto Lab hub's ENTRY-CHUNK check looks
+        // for; `main` also clashed with the chunk of js/main.js that every page shares.
+        index: resolve(__dirname, 'index.html'),
         cave: resolve(__dirname, 'exhibits/cave.html'),
         commitReveal: resolve(__dirname, 'exhibits/commit-reveal.html'),
         fiatShamir: resolve(__dirname, 'exhibits/fiat-shamir.html'),
